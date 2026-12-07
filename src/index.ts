@@ -44,7 +44,23 @@ const hook: Hook.CommandNotFound = async function (opts) {
       suggestion = 'help'
     }
 
-    return this.config.runCommand(suggestion, argv)
+    try {
+      return await this.config.runCommand(suggestion, argv)
+    } catch (error) {
+      // @oclif/core renders parse errors marked showHelp from process.argv.
+      // This hook is running a corrected command, while process.argv still
+      // names the original unknown command, so help rendering would fail and
+      // mask the useful parse error with two stack traces. Point it at the
+      // command that actually failed before the error reaches core's handler.
+      if (error && typeof error === 'object' && 'showHelp' in error && error.showHelp === true) {
+        const configuredSuggestion = toConfiguredId(suggestion, this.config)
+        const commandArgv =
+          this.config.topicSeparator === ' ' ? configuredSuggestion.split(' ') : [configuredSuggestion]
+        process.argv.splice(2, process.argv.length - 2, ...commandArgv, ...argv)
+      }
+
+      throw error
+    }
   }
 
   this.error(`Run ${cyan.bold(binHelp)} for a list of available commands.`, {exit: 127})
