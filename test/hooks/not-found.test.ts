@@ -45,11 +45,35 @@ describe('command_not_found', () => {
 
   it('should run hook with suggested command and provided args on yes', async () => {
     sinon.stub(utils, 'getConfirmation').resolves(true)
+    sinon.stub(process, 'argv').value(['node', 'cli', 'commans', 'foo', '--bar', 'baz'])
 
     const {error, stderr} = await runHook('command_not_found', {argv: ['foo', '--bar', 'baz'], id: 'commans'})
 
     expect(stderr).to.contain('Warning: commans is not a @oclif/plugin-not-found command.\n')
     expect(error?.message).to.include('Nonexistent flag: --bar')
+  })
+
+  it('should update process.argv for help when the suggested command has a parse error', async () => {
+    sinon.stub(utils, 'getConfirmation').resolves(true)
+    sinon.stub(process, 'argv').value(['node', 'cli', 'commans'])
+
+    const {error, stderr} = await runHook('command_not_found', {argv: ['foo', '--bar', 'baz'], id: 'commans'})
+
+    expect(stderr).to.contain('Warning: commans is not a @oclif/plugin-not-found command.\n')
+    expect(error?.message).to.include('Nonexistent flag: --bar')
+    expect(process.argv).to.deep.equal(['node', 'cli', 'commands', 'foo', '--bar', 'baz'])
+  })
+
+  it('should leave process.argv untouched when the suggested command fails without requesting help', async () => {
+    sinon.stub(utils, 'getConfirmation').resolves(true)
+    const originalArgv = ['node', 'cli', 'commans', '--output', 'bogus']
+    sinon.stub(process, 'argv').value([...originalArgv])
+
+    const {error} = await runHook('command_not_found', {argv: ['--output', 'bogus'], id: 'commans'})
+
+    expect(error?.message).to.include('Expected --output=bogus to be one of')
+    expect(error).to.have.property('showHelp', false)
+    expect(process.argv).to.deep.equal(originalArgv)
   })
 
   it('should run hook with not found error on no', async () => {
