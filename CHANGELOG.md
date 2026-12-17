@@ -1,3 +1,9 @@
+## [4.0.8](https://github.com/oclif/plugin-not-found/compare/4.0.7...4.0.8) (2026-12-17)
+
+### Bug Fixes
+
+- better handling of parse errors (W-25107422) ([410172d](https://github.com/oclif/plugin-not-found/commit/410172d50cb4441213dcae388b40fa1da1b6385a))
+
 ## [4.0.7](https://github.com/oclif/plugin-not-found/compare/4.0.6...4.0.7) (2026-10-25)
 
 ### Bug Fixes
