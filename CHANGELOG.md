@@ -1,3 +1,9 @@
+## [4.0.10](https://github.com/oclif/plugin-not-found/compare/4.0.9...4.0.10) (2026-12-18)
+
+### Bug Fixes
+
+- **deps:** bump brace-expansion from 1.1.12 to 1.1.22 ([#1174](https://github.com/oclif/plugin-not-found/issues/1174)) ([71be15f](https://github.com/oclif/plugin-not-found/commit/71be15f17ea771be3ff896e0ce2e1304f52b2030))
+
 ## [4.0.9](https://github.com/oclif/plugin-not-found/compare/4.0.8...4.0.9) (2026-12-18)
 
 ### Bug Fixes
