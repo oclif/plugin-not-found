@@ -1,3 +1,9 @@
+## [4.0.12](https://github.com/oclif/plugin-not-found/compare/4.0.11...4.0.12) (2026-12-18)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 6.0.6 to 6.0.10 ([#1170](https://github.com/oclif/plugin-not-found/issues/1170)) ([1e2fa78](https://github.com/oclif/plugin-not-found/commit/1e2fa788bea771c69c980457b5d2ff9f7bd6245b))
+
 ## [4.0.11](https://github.com/oclif/plugin-not-found/compare/4.0.10...4.0.11) (2026-12-18)
 
 ### Bug Fixes
