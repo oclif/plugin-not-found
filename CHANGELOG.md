@@ -1,3 +1,9 @@
+## [4.0.11](https://github.com/oclif/plugin-not-found/compare/4.0.10...4.0.11) (2026-12-18)
+
+### Bug Fixes
+
+- **deps:** bump semver from 5.7.2 to 5.7.3 ([#1173](https://github.com/oclif/plugin-not-found/issues/1173)) ([2e1ddb2](https://github.com/oclif/plugin-not-found/commit/2e1ddb2ebef489b0d023f460bb4c274d2377b570))
+
 ## [4.0.10](https://github.com/oclif/plugin-not-found/compare/4.0.9...4.0.10) (2026-12-18)
 
 ### Bug Fixes
