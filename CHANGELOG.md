@@ -1,3 +1,9 @@
+## [4.0.13](https://github.com/oclif/plugin-not-found/compare/4.0.12...4.0.13) (2026-12-19)
+
+### Bug Fixes
+
+- **deps:** bump @oclif/core from 5.1.9 to 5.1.17 ([#1169](https://github.com/oclif/plugin-not-found/issues/1169)) ([7e3ed90](https://github.com/oclif/plugin-not-found/commit/7e3ed901ba222a5fb07f375cd288c5323ef8e9bb))
+
 ## [4.0.12](https://github.com/oclif/plugin-not-found/compare/4.0.11...4.0.12) (2026-12-18)
 
 ### Bug Fixes
