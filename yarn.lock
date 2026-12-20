@@ -1379,10 +1379,10 @@
   dependencies:
     undici-types "~6.21.0"
 
-"@types/shelljs@^0.10.0":
-  version "0.10.0"
-  resolved "https://registry.yarnpkg.com/@types/shelljs/-/shelljs-0.10.0.tgz#c5a5cb47f9bac25de535ffe8b77a32c0f7ed8e83"
-  integrity sha512-OEfyhE5Ox+FeoHbhrEDwm0kXxntO6nsyMRCFvNsIBHPZu5rV1w2OjPcLclaC/IZ1TlzZPgbeMfwAZEi5N238yQ==
+"@types/shelljs@^0.10.1":
+  version "0.10.1"
+  resolved "https://registry.yarnpkg.com/@types/shelljs/-/shelljs-0.10.1.tgz#22538cb8f00009930200ccd9c387d55414835b5f"
+  integrity sha512-LcgJgQ+aiMFWajtJPfCPAwyJnDWq4q7sQ4e4TZ31YPctkRiohCq3l7K/yRdE/6x/5S1nc35582qVAnkdEUoU5g==
   dependencies:
     "@types/node" "*"
     fast-glob "^3.3.2"
